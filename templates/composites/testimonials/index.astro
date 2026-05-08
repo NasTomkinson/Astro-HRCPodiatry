@@ -2,51 +2,71 @@
 import { Swiper, SwiperWrapper, SwiperSlide } from "astro-swiper";
 import Review from "@/components/review/index.astro"
 import Composite from "@/components/composite/index.astro"
+import { Icon } from "astro-icon/components";
 
-const { heading, subheading, reviews} = Astro.props
+const { heading, subheading, reviews } = Astro.props
 
+let reviewTotal: number;
+
+reviewTotal = reviews.reduce((total, review) => { 
+    return total + review.rating
+}, 0)
+
+const reviewAverage = reviewTotal / reviews.length;
+const formattedAverage = Number.isInteger(reviewAverage)
+    ? reviewAverage
+    : reviewAverage.toFixed(1);
 
 ---
 
-<Composite heading={heading} subheading={subheading}>
-    <div class="mt-6">
-        <Swiper  
+<Composite>
+    <div class="mt-6 w-full lg:flex">
+        <div class="flex flex-col justify-center gap-1 rounded bg-neutral-light p-4 ">
+            <h2 class="inline-flex text-2xl lg:text-3xl">
+                Rated {formattedAverage}
+                <Icon name="ic:round-star-rate" class="inline-flex text-2xl text-primary lg:text-3xl" />
+            </h2>
+            <p class="text-sm">{subheading}</p>
+        </div>
+        <Swiper
             options={{
-            autoplay: {
-                delay: 3000
-            },
-            speed: 1000,  
-            loop: true,
-            spaceBetween: 16,
-            breakpoints: {
-                0: {
-                    slidesPerView: 1
+                autoplay: {
+                    delay: 3000
                 },
-                768: {
-                    slidesPerView: 2
-                },
-                1240: {
-                    slidesPerView: 3
+                speed: 1000,
+                loop: true,
+                spaceBetween: 16,
+                breakpoints: {
+                    0: {
+                        slidesPerView: 1
+                    },
+                    768: {
+                        slidesPerView: 2
+                    },
+                    1240: {
+                        slidesPerView: 3
+                    }
                 }
-            }
-        }}> 
+            }}>
             <SwiperWrapper>
                 { reviews && reviews.map((t) => (
-                    <SwiperSlide> <Review {...t} /> </SwiperSlide> 
+                    <SwiperSlide>
+                        <Review {...t} />
+                    </SwiperSlide>
                 ))}
             </SwiperWrapper>
-        </Swiper>            
-    </div> 
+        </Swiper>
+    </div>
 </Composite>
 
 <script>
-    import { inView, animate, stagger  } from "motion"
+    import { inView, animate, stagger } from "motion"
 
-    inView(document.querySelector(".swiper-wrapper"), (target) => { 
+    inView(document.querySelector(".swiper-wrapper"), (target) => {
         animate(
             target.querySelectorAll(".swiper-slide"),
-            { opacity: [0, 1]},
-            { duration: 1, delay: stagger(0.05),  easing: "ease-out"}
+            { opacity: [0, 1] },
+            { duration: 1, delay: stagger(0.05), easing: "ease-out" }
         );
     });
 </script>

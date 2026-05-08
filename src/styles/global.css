@@ -10,7 +10,7 @@
   --color-primary-text: oklch(0.1448 0 89.88);
   --color-white: oklch(1 0 89.88);
   --color-neutral-dark: oklch(14.5% 0 0);
-  --color-neutral-light: oklch(92.2% 0 0);
+  --color-neutral-light: oklch(96.7% 0.003 264.542);
   --color-neutral: oklch(70.8% 0 0);
   --color-utility-error: oklch(57.7% 0.245 27.325);
   --color-utility-warning: oklch(66.6% 0.179 58.318);

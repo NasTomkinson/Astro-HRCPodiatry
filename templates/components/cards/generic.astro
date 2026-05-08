@@ -3,24 +3,40 @@
 const { heading, subheading, copy, thumbnail, ctas } = Astro.props
 
 import Media from "@/components/media/index.astro"
-import CTAs from "@/components/ctas/index.astro"
+
+const cardCta = Array.isArray(ctas) ? ctas[0] : ctas;
+const CardElement = cardCta?.href ? "a" : "div"; 
 
 ---
 
-<div class="flex flex-col bg-white border border-neutral-light rounded shadow-lg w-full overflow-hidden grow">
+<CardElement
+    href={cardCta?.href} 
+    class="group relative flex aspect-[4/5] grow overflow-hidden rounded border border-neutral-light bg-neutral-light text-current shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+>
     {thumbnail && (
-        <div class="flex shrink-0 grow-0 w-full bg-primary aspect-video overflow-hidden"> 
-            <Media media={ thumbnail} />
-        </div>        
+        <div class="absolute inset-0 motion-safe:transition-transform motion-safe:duration-[3000ms] motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105">
+            <Media media={thumbnail} />
+        </div>
     )}
 
-    <div class="flex flex-col justify-start p-4 grow">
-        { subheading && <span class="text-sm  tracking-wide text-primary-text/60"> { subheading} </span> }
-        <h3 class="text-lg"> {heading} </h3>
-        {  copy && <p class="mt-1 grow"> {copy} </p> }
-          
-        { ctas && (
-            <CTAs ctas={[ctas]} />  
-         )}
+    {thumbnail && <div class="absolute inset-0 bg-primary-text/45 transition-colors duration-500 group-hover:bg-primary-text/60 group-focus-visible:bg-primary-text/60" />}
+
+    <div class:list={[
+        "absolute inset-x-0 bottom-0 z-10 p-4",
+        thumbnail ? "text-white" : "bg-white text-primary-text"
+    ]}>
+        <div class:list={[
+            "relative transition-transform duration-700 ease-out",
+            copy && "group-hover:-translate-y-24 group-focus-visible:-translate-y-24"
+        ]}>
+            {subheading && <span class="text-sm tracking-wide opacity-85">{subheading}</span>}
+            <h3 class="text-lg">{heading}</h3>
+
+            {copy && (
+                <p class="absolute top-full mt-3 max-h-20 overflow-hidden text-sm leading-relaxed">
+                    {copy}
+                </p>
+            )}
+        </div>
     </div>
-</div>  
+</CardElement>
