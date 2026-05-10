@@ -1,8 +1,9 @@
 ---
 import type { Props } from './types';
 
-const { type, variant, label, disabled, class: className}: Props = Astro.props;
+const { type = "button", variant, label, disabled, class: className}: Props = Astro.props;
+const classes = ["button", variant, className].filter(Boolean).join(" ");
 
 ---
 
-<button type={type} class={`button ${variant} ${className}`} aria-label={label} disabled={disabled}> {label} </button>
+<button type={type} class={classes} aria-label={label} disabled={disabled}> {label} </button>

@@ -8,5 +8,7 @@ export interface Props {
         loop?: boolean
         muted?: boolean
         controls?: boolean
+        loading?: "eager" | "lazy"
+        decoding?: "sync" | "async" | "auto"
     }
 }

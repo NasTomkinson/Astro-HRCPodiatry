@@ -20,26 +20,35 @@ function sanitizeUrl(url) {
 
 
 <dynamic-navigation class="relative flex grow w-full h-full lg:w-auto lg:justify-start">
-        <ul class="flex flex-col justify-start gap-3 lg:flex-row grow"> 
+        <ul class="flex flex-col justify-start lg:flex-row grow divide-y divide-neutral-light lg:divide-y-0 lg:gap-6"> 
             { nav?.header && nav.header.map((item) => (
-                <li class=" flex flex-col w-full justify-center lg:w-auto"> 
-                    <div class="flex flex-row p-1 justify-between lg:justify-center lg:items-center lg:gap-1 grow ">
+                <li class=" flex flex-col w-full justify-center lg:w-auto "> 
+                    <div class="flex flex-row p-1 py-3 justify-between lg:justify-center lg:items-center lg:gap-1 grow ">
                         <Anchor href={item.path} label={item.title} variant="nav" />
                         { item.items.length > 0 && (
-                            <button class="p-0! m-0! ml-1! menu-dropdown-toggle" data-menu={item.slug}> <Icon name="ic:round-keyboard-arrow-down" class="w-7 h-7" /> </button>
+                            <button
+                                type="button"
+                                class="p-0! m-0! ml-1! menu-dropdown-toggle flex grow justify-end"
+                                data-menu={item.slug}
+                                aria-controls={`menu-${item.slug}`}
+                                aria-expanded="false"
+                                aria-label={`Toggle ${item.title} menu`}
+                            >
+                                <Icon name="ic:round-keyboard-arrow-down" class="w-7 h-7" />
+                            </button>
                         )}
                     </div>
                     { item.items.length > 0 && (
-                        <div data-menu={item.slug} class="nav-dropdown-menu">
-                            <ul class="container flex flex-col justify-start items-start gap-4 py-4"> 
+                        <div id={`menu-${item.slug}`} data-menu={item.slug} class="nav-dropdown-menu">
+                            <ul class="container flex flex-col justify-start items-start gap-4 pb-4 "> 
                             { item.items.map((subitem) => (
                                 <li class=" w-full h-full"> 
-                                    <span class="font-semibold text-lg underline hidden lg:flex"> {subitem.title} </span>
+                                    <span class="font-semibold text-base underline hidden lg:flex"> {subitem.title} </span>
 
                                     { subitem.items.map((ssubitem) => (
-                                        <div class="mt-2 ml-1 gap-2 inline-flex lg:flex  ">
+                                        <div class="mt-2 ml-1 gap-2  flex lg:flex  ">
                                             { ssubitem.additionalFields.thumbnail && (
-                                                <div class="w-12 h-12 aspect-square shrink-0 grow-0 mb-1 rounded overflow-hidden"> 
+                                                <div class="w-16 h-16 aspect-square shrink-0 grow-0 mb-1 rounded overflow-hidden"> 
                                                    <Media media={ssubitem.additionalFields.thumbnail} /> 
                                                 </div>
                                                 
@@ -67,7 +76,7 @@ function sanitizeUrl(url) {
 
         connectedCallback() { 
             const dropdownMenus = this.querySelectorAll('button[data-menu]');
-            const dropdownLists = this.querySelectorAll('ul[data-menu]');
+            const dropdownLists = this.querySelectorAll('div[data-menu]');
  
 
             dropdownMenus.forEach((button) => {
@@ -75,19 +84,25 @@ function sanitizeUrl(url) {
                     const menuSlug = button.getAttribute('data-menu');
                     const targetMenu = this.querySelector(`div[data-menu="${menuSlug}"]`);
 
-                    button.classList.toggle('active');
-
                     if(!targetMenu) return;
 
                     // Toggle visibility
                     if (targetMenu.classList.contains('open')) {
                         targetMenu.classList.remove('open');
+                        button.classList.remove('active');
+                        button.setAttribute('aria-expanded', 'false');
                     } else {
                         // Hide other menus
                         dropdownLists.forEach((list) => {
                             list.classList.remove('open');
                         });
+                        dropdownMenus.forEach((menuButton) => {
+                            menuButton.classList.remove('active');
+                            menuButton.setAttribute('aria-expanded', 'false');
+                        });
                         targetMenu.classList.add('open');
+                        button.classList.add('active');
+                        button.setAttribute('aria-expanded', 'true');
                     }
                 });
             });

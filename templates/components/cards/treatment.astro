@@ -1,41 +1,37 @@
 ---
 import Media from "@/components/media/index.astro"
 
-const { title, thumbnail, slug, price, duration , excerpt } = Astro.props
+const { title, thumbnail, slug, price, duration, excerpt } = Astro.props
 
-let durationString = '';
+let durationString = "";
 
-if(duration) {
-    const [ h, m, s ] = duration.split(":")
-
+if (duration) {
+    const [h, m] = duration.split(":")
     const hours = parseInt(h)
-    const mins = parseInt(m) 
-    
-    if( hours > 1) {
-        durationString += hours > 1 ? `${hours}h ` : `${hours}h `
+    const mins = parseInt(m)
+
+    if (hours > 1) {
+        durationString += `${hours}h `
     }
 
-    if( mins >= 1 || hours == 1) {
-        durationString += hours == 1 ? `60m` : `${mins}m`
+    if (mins >= 1 || hours === 1) {
+        durationString += hours === 1 ? "60m" : `${mins}m`
     }
 }
-
 ---
 
-
-<a href={`treatments/${slug}`} class="treatment-card flex items-center gap-4 shadow rounded p-4 border border-neutral-light hover:shadow-xl transition-all">
+<a href={`/treatments/${slug}`} class="grid-card treatment-card flex items-stretch justify-start gap-4 overflow-hidden text-current outline-none transition-all duration-200   hover:shadow-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white">
     {thumbnail && (
-        <div class="relative aspect-square w-20  rounded overflow-hidden shrink-0"> 
-            <Media media={thumbnail} config={{ class: "aspect-square max-w-16"}}/>
+        <div class="relative w-28 shrink-0 grow-0 overflow-hidden md:w-32 aspect-square">
+            <Media media={thumbnail} />
         </div>
     )}
-    <div class="flex flex-col gap-2"> 
-        <h3 class="text-xl!"> {title} </h3>
-        { excerpt && <p class="text-sm"> {excerpt} </p> }
-        <ul class="flex flex-row divide-x divide-neutral-light gap-0! *:px-2 *:first:pl-0 m-0 text-sm text-neutral">
-            {price && (<li> £{price} </li>)}
-            { (durationString) && <li> {durationString}  </li>} 
+    <div class="flex flex-col gap-2 p-4">
+        <h3 class="text-xl!">{title}</h3>
+        {excerpt && <p class="text-sm">{excerpt}</p>}
+        <ul class="m-0 flex flex-row divide-x divide-neutral-light gap-0! text-sm text-neutral *:px-2 *:first:pl-0">
+            {price && <li>{`\u00a3${price}`}</li>}
+            {durationString && <li>{durationString}</li>}
         </ul>
-    </div> 
-    
+    </div>
 </a>

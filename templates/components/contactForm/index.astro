@@ -3,32 +3,38 @@
 import useStrapi from "@/utils/strapi"
 import Button from "@/components/button/index.astro"
  
-const {defaultTreatment} = Astro.props
+const {defaultTreatment, treatments: treatmentOptions} = Astro.props
 
-const response = await useStrapi.collection('treatments').find({
+const treatments = treatmentOptions ?? (await useStrapi.collection('treatments').find({
     pagination: {
       pageSize: 100,
     },  
-})
-
-const treatments = response.data.map(treatment => ({"title": treatment.title, "documentId": treatment.documentId})) 
+})).data.map(treatment => ({"title": treatment.title, "documentId": treatment.documentId})) 
 ---
 <form class="grid grid-cols-2 auto-rows-auto gap-4 w-full justify-items-start">
     <div>
-        <label class="text-sm font-semibold"> First Name </label>
-        <input type="text" name="firstName" placeholder="First Name" />
+        <label for="firstName" class="text-sm font-semibold">First name</label>
+        <input id="firstName" type="text" name="firstName" autocomplete="given-name" required />
     </div>
     <div>
-        <label class="text-sm font-semibold"> Last Name </label>
-        <input type="text" name="lastName" placeholder="Last Name" />
+        <label for="lastName" class="text-sm font-semibold">Last name</label>
+        <input id="lastName" type="text" name="lastName" autocomplete="family-name" required />
     </div>
-    <input type="text" name="emailAddress" placeholder="Email Address" class="col-span-2"/>
-    <input type="text" name="contactNumber" placeholder="Contact Number" class="col-span-2"/>
-    <select class="col-span-2" name="treatment"> 
+    <div class="col-span-2 w-full">
+        <label for="emailAddress" class="text-sm font-semibold">Email address</label>
+        <input id="emailAddress" type="email" name="emailAddress" autocomplete="email" required />
+    </div>
+    <div class="col-span-2 w-full">
+        <label for="contactNumber" class="text-sm font-semibold">Contact number</label>
+        <input id="contactNumber" type="tel" name="contactNumber" autocomplete="tel" />
+    </div>
+    <label for="treatment" class="sr-only">Treatment</label>
+    <select id="treatment" class="col-span-2" name="treatment"> 
         <option selected disabled> Select a treatment...</option>
         { treatments.map(treatment => <option value={treatment.documentId} selected={treatment.title === defaultTreatment}> {treatment.title} </option>)}
     </select>
-    <textarea placeholder="Your message" name="message" class="col-span-2 min-h-[100px]"/>
+    <label for="message" class="sr-only">Your message</label>
+    <textarea id="message" placeholder="Your message" name="message" class="col-span-2 min-h-[100px]"/>
     <span class="col-span-2 text-sm text-center w-full"> By submitting this form you consent to our terms & conditions and privacy policy. </span>
     <div class="w-full col-span-2 flex justify-center">
         <Button type="submit" variant="primary" label="Send inquiry"/>        

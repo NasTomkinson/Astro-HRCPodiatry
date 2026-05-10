@@ -3,8 +3,7 @@
 import "../styles/global.css"
 import Header from "@/composites/header/index.astro"
 import Footer from "@/composites/footer/index.astro" 
-import { SEO } from "astro-seo";
-import { ClientRouter, fade,  } from "astro:transitions";
+import { SEO } from "astro-seo"; 
 
 const { seo } = Astro.props
 
@@ -38,12 +37,16 @@ const hasOpenGraph =
             })}
         />      
         {seo?.keywords && (<meta name="keywords" content={seo?.keywords}>)}
-        
-        <ClientRouter />
+         
     </head>
-    <body transition:animate={fade({duration:"0.5s"})}> 
+    <body>
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-text focus:shadow-[var(--shadow-surface)]">
+            Skip to content
+        </a>
         <Header />
-        <slot />
+        <main id="main-content">
+            <slot />
+        </main>
         <Footer />
     </body>
 </html>

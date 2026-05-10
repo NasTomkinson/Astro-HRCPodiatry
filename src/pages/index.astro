@@ -31,6 +31,16 @@ const homepage = await data.find({
             'cards': {
               populate: "*"
             }, 
+            'treatments': {
+              populate: {
+                thumbnail: {
+                  populate: "*"
+                }
+              }
+            },
+            'iconCards': {
+              populate: "*"
+            },  
           }
         }
       },

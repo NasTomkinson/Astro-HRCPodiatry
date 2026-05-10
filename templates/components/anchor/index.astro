@@ -3,10 +3,12 @@ import { Icon } from "astro-icon/components"
 import type { Props } from './types';
 
 const { variant, label, href, icon, target, class: className }: Props = Astro.props;
+const rel = target === "_blank" ? "noopener noreferrer" : undefined
+const classes = ["button", variant, className].filter(Boolean).join(" ");
 
 ---
 
-<a class={`button ${variant} ${className}`} aria-label={label} href={href} target={target}> 
+<a class={classes} aria-label={label} href={href} target={target} rel={rel}> 
     { icon && (
        <Icon name={icon} class="w-5 h-5"/> 
     )}

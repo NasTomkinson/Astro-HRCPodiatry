@@ -1,0 +1,55 @@
+---
+import Media from "@/components/media/index.astro"
+
+const { title, thumbnail, slug, price, duration, excerpt } = Astro.props
+
+let durationString = "";
+
+if (duration) {
+    const [h, m] = duration.split(":")
+    const hours = parseInt(h)
+    const mins = parseInt(m)
+
+    if (hours > 1) {
+        durationString += `${hours}h `
+    }
+
+    if (mins >= 1 || hours === 1) {
+        durationString += hours === 1 ? "60m" : `${mins}m`
+    }
+}
+
+const subheading = [price ? `\u00a3${price}` : "", durationString].filter(Boolean).join(" / ")
+---
+
+<a
+    href={`/treatments/${slug}`}
+    class="grid-card group relative flex aspect-[4/5] grow overflow-hidden bg-neutral-light text-current outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+>
+    {thumbnail && (
+        <div class="absolute inset-0 motion-safe:transition-transform motion-safe:duration-[3000ms] motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105">
+            <Media media={thumbnail} config={{ loading: "lazy", decoding: "async" }} />
+        </div>
+    )}
+
+    {thumbnail && <div class="absolute inset-0 bg-primary-text/45 transition-colors duration-500 group-hover:bg-primary-text/60 group-focus-visible:bg-primary-text/60" />}
+
+    <div class:list={[
+        "absolute inset-x-0 bottom-0 z-10 p-4",
+        thumbnail ? "text-white" : "bg-white text-primary-text"
+    ]}>
+        <div class:list={[
+            "relative transition-transform duration-700 ease-out",
+            excerpt && "group-hover:-translate-y-24 group-focus-visible:-translate-y-24"
+        ]}>
+            {subheading && <span class="text-sm tracking-wide opacity-85">{subheading}</span>}
+            {title && <h3 class="md:text-lg">{title}</h3>}
+
+            {excerpt && (
+                <p class="absolute top-full mt-3 max-h-20 overflow-hidden text-sm leading-relaxed">
+                    {excerpt}
+                </p>
+            )}
+        </div>
+    </div>
+</a>

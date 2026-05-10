@@ -45,6 +45,16 @@ const response = await useStrapi.collection('treatments').find({
                         'cards': {
                         populate: "*"
                         }, 
+                        'treatments': {
+                            populate: {
+                                thumbnail: {
+                                    populate: "*"
+                                }
+                            }
+                        },
+                        'iconCards': {
+                        populate: "*"
+                        },  
                     }
                 }
             },
@@ -84,10 +94,10 @@ if(duration) {
 ---
 
 <GenericLayout seo={seo}>   
-        <div class="relative has-gradient min-h-[200px] md:min-h-[350px] overflow-hidden text-white flex flex-col justify-center py-12">
+        <div class="relative has-gradient-standalone min-h-[200px] md:min-h-[350px] overflow-hidden text-white flex flex-col justify-center py-12">
             <div class="relative container grid grid-cols-1 lg:grid-cols-[2fr_1fr] justify-items-start z-10 py-4 gap-y-6">
                 <div class="col-start-1 lg:row-start-1 xl:row-start-1 flex flex-col justify-start gap-2 z-11">
-                    <Anchor href={"/treatments"} variant="inline" icon="mdi:arrow-left-thin" label="Back to treatments" />
+                    <Anchor href={"/treatments"} variant="inline" icon="mdi:arrow-left-thin" label="Back to treatments" class="text-white! font-normal!"/>
                 </div>
 
                 <div class="col-start-1 lg:row-start-2 xl:row-start-1 flex flex-col justify-center items-start  gap-2 grow">
@@ -95,7 +105,7 @@ if(duration) {
                     <p class="md:text-xl"> { excerpt } </p>                        
                 </div> 
                 <div class="relative flex flex-col justify-center gap-2 mt-2 w-full lg:row-span-2 lg:row-start-1 xl:row-start-1 xl:row-span-1">  
-                    <ul class="relative flex flex-col md:grid md:grid-cols-[1fr_2fr_1fr] lg:flex justify-center grow p-4 gap-4 md:p-6 overflow-hidden  bg-white text-primary-text shadow-2xl z-10 rounded"> 
+                    <ul class="grid-card flex flex-col md:grid md:grid-cols-[1fr_2fr_1fr] lg:flex justify-center grow p-4 gap-4 md:p-6 overflow-hidden text-primary-text z-10"> 
                         <li class="flex flex-col justify-center items-start gap-0.5 w-full md:w-auto lg:w-full"> 
                             <span class="flex text-sm items-center gap-1"> <Icon name="mdi:clock-outline" class="w-5 h-5"/> Duration </span>
                             <span class="text-lg md:text-xl font-medium"> {durationString} </span>
@@ -105,7 +115,7 @@ if(duration) {
                             <span class="text-lg md:text-xl font-medium"> {bestFor} </span>
                         </li>
                         <li class="flex flex-col justify-center items-start justify-self-end gap-0.5 w-full md:w-auto lg:w-full"> 
-                            <img class=" w-16 h-16 z-12" src="/hcpc.jpeg" /> 
+                            <img class="w-16 h-16 z-12" src="/hcpc.jpeg" alt="HCPC registered" /> 
                         </li>
                     </ul>
                 </div>
@@ -116,12 +126,12 @@ if(duration) {
 
     <section class="mb-24">
         <div class="container">
-            <div class="relative rounded overflow-hidden has-gradient flex flex-col justify-center items-center py-12">
+            <div class="relative rounded overflow-hidden has-gradient-standalone flex flex-col justify-center items-center py-12">
                 <div class="z-10 text-white flex flex-col justify-center items-center gap-4 ">
                     <h2> Ready to get started? </h2>
                     <p class="text-xl text-center px-4"> Getting the right treatment that's right for you couldn't be easier. </p> 
 
-                    <Anchor href={"/booking"} variant="primary" label="Book a session"/>
+                    <Anchor href={"/book"} variant="primary" label="Book a session"/>
                 </div>
                 
             </div> 

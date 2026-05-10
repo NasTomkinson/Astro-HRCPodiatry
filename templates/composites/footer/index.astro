@@ -6,6 +6,7 @@ import Media from "@/components/media/index.astro"
 import { Icon } from "astro-icon/components"
 
 const { nav, config } = Astro.locals
+const phoneHref = config?.data?.contactNumber?.replace(/[^\d+]/g, "")
 
 ---
 
@@ -17,8 +18,8 @@ const { nav, config } = Astro.locals
         </div>
 
         <div class="flex flex-col gap-1 grid-cols-1">
+            <h2 class="subheading font-semibold">Quick links</h2>
             <ul class="flex flex-col gap-1.5">
-                <li class="subheading font-semibold"> Quick links </li>
                 { nav?.footer && nav.footer.map((item) => (
                     <li> 
                         <Anchor href={item.path} label={item.title} variant="nav"/>
@@ -28,8 +29,8 @@ const { nav, config } = Astro.locals
         </div> 
 
         <div class="flex flex-col gap-1 grid-cols-1">
+            <h2 class="subheading font-semibold">Treatments</h2>
             <ul class="flex flex-col gap-1.5">
-                <li class="subheading font-semibold"> Treatments </li>
                 { nav?.treatments && nav.treatments.map((item) => (
                     <li> 
                         <Anchor href={item.path} label={item.title} variant="nav"/>
@@ -41,7 +42,12 @@ const { nav, config } = Astro.locals
         <div class="flex flex-col gap-1 col-span-2 lg:col-span-1">
             { config?.data?.brierfieldAddress && config?.data?.harrogateAddress && (
                 <>
-                    <span class="subheading font-semibold"> How to find us </span>
+                    <h2 class="subheading font-semibold">How to find us</h2>
+                    {config?.data?.contactNumber && (
+                        <a href={`tel:${phoneHref}`} class="text-sm inline-flex gap-1 my-1 hover:text-primary transition-all">
+                            <Icon name="mdi:phone" class="w-5 h-5"/>{config.data.contactNumber}
+                        </a>
+                    )}
                     <span class="text-sm inline-flex gap-1 my-1"> <Icon name="mdi:map-marker"  class="w-5 h-5"/>{config?.data?.brierfieldAddress} </span>
                     <span class="text-sm inline-flex gap-1 my-1"> <Icon name="mdi:map-marker"  class="w-5 h-5"/>{config?.data?.harrogateAddress} </span>
                 </>                
@@ -52,28 +58,28 @@ const { nav, config } = Astro.locals
             <ul class="flex flex-row justify-center lg:flex-col gap-2 mx-auto lg:items-end lg:justify-center lg:m-0 lg:gap-5 lg:grow">
                 { config.data.facebook && (
                     <li> 
-                        <a href={config.data.facebook} class="hover:text-primary transition-all">
+                        <a href={config.data.facebook} class="hover:text-primary transition-all" aria-label="HRC Podiatry on Facebook">
                             <Icon name="mdi:facebook" class="w-6 h-6"/>
                         </a>
                     </li>                    
                 )}
                 { config.data.instagram && (
                     <li> 
-                        <a href={config.data.instagram} class="hover:text-primary transition-all">
+                        <a href={config.data.instagram} class="hover:text-primary transition-all" aria-label="HRC Podiatry on Instagram">
                             <Icon name="mdi:instagram" class="w-6 h-6"/>
                         </a>
                     </li>                    
                 )}
                 { config.data.twitter && (
                     <li> 
-                        <a href={config.data.twitter} class="hover:text-primary transition-all">
+                        <a href={config.data.twitter} class="hover:text-primary transition-all" aria-label="HRC Podiatry on Twitter">
                             <Icon name="mdi:twitter" class="w-6 h-6"/>
                         </a>
                     </li>                    
                 )}
                 { config.data.youtube && (
                     <li> 
-                        <a href={config.data.youtube} class="hover:text-primary transition-all">
+                        <a href={config.data.youtube} class="hover:text-primary transition-all" aria-label="HRC Podiatry on YouTube">
                             <Icon name="mdi:youtube" class="w-6 h-6"/>
                         </a>
                     </li>                    
@@ -86,7 +92,7 @@ const { nav, config } = Astro.locals
         <div class="container flex flex-col lg:flex-row items-center gap-1 justify-between">
             <span> HRC Podiatry is a trading name of HRC POD Ltd. A company registered in England & Wales. Company number: {config.data.companyNumber}. </span>
             <span> Designed & Developed by: 
-                <a href="https://nastomkinson.com" target="_blank" class="text-primary-text!"> NasTomkinson </a>
+                <a href="https://nastomkinson.com" target="_blank" rel="noopener noreferrer" class="text-primary-text!"> NasTomkinson </a>
             </span>
         </div>
     </div>

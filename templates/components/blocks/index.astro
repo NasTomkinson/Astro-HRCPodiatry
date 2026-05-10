@@ -64,6 +64,15 @@ function validateUrl(url: string): string {
   return url;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /**
  * Renders a text node with its modifiers (bold, italic, etc.)
  * Applies modifiers in the correct order (from inside out)
@@ -74,12 +83,12 @@ function validateUrl(url: string): string {
 function renderText(node: TextNode): string {
   if (!node || !node.text) return '';
   
-  let text = node.text;
+  let text = escapeHtml(node.text);
   
   // Apply text modifiers in the correct nesting order (inside-out)
   // This ensures proper HTML hierarchy for nested modifiers
   if (node.code) {
-    text = `<code class="px-1 bg-gray-100 rounded text-sm font-mono">${text}</code>`;
+    text = `<code class="rounded bg-neutral-light px-1 text-sm font-mono">${text}</code>`;
   }
   if (node.strikethrough) {
     text = `<s>${text}</s>`;
@@ -121,7 +130,7 @@ function renderChildren(children: BlockChildren | undefined): string {
       const relAttr = linkNode.openInNewTab ? 'noopener noreferrer' : undefined;
       // Validate URL to prevent javascript: protocol exploitation
       const safeUrl = validateUrl(linkNode.url);
-      return `<a href="${safeUrl}" ${targetAttr ? `target="${targetAttr}"` : ''} ${relAttr ? `rel="${relAttr}"` : ''} class="text-blue-600 hover:underline">${linkContent}</a>`;
+      return `<a href="${safeUrl}" ${targetAttr ? `target="${targetAttr}"` : ''} ${relAttr ? `rel="${relAttr}"` : ''} class="text-primary font-semibold hover:underline underline-offset-2">${linkContent}</a>`;
     } 
     // For other node types that might be nested
     else {
@@ -180,12 +189,12 @@ function renderChildren(children: BlockChildren | undefined): string {
           <img 
             src={imageUrl} 
             alt={altText}
-            class="max-w-full h-auto rounded" 
+            class="h-auto max-w-full rounded" 
             width={imageData.width}
             height={imageData.height}
             loading="lazy"
           />
-          {caption && <figcaption class="text-sm mt-2 text-center">{caption}</figcaption>}
+          {caption && <figcaption class="mt-2 text-center text-sm text-neutral">{caption}</figcaption>}
         </figure>
       );
     }
@@ -231,7 +240,7 @@ function renderChildren(children: BlockChildren | undefined): string {
         : '';
         
       return (
-        <pre class="bg-neutral-light p-4 rounded my-4 overflow-x-auto">
+        <pre class="my-4 overflow-x-auto rounded bg-neutral-light p-4 text-sm">
           <code class={`language-${language}`}>
             {codeText}
           </code>

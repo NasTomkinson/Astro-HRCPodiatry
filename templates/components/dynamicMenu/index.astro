@@ -1,27 +1,21 @@
 ---
-import Anchor from "@/components/anchor/index.astro"
-import Media from "@/components/media/index.astro"
-import { Icon } from "astro-icon/components"
-
-const { nav } = Astro.locals
-
 ---
 
 
 <dynamic-menu>
-    <dynamic-burger class="dynamic-burger">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-    </dynamic-burger>
+    <button
+        type="button"
+        class="dynamic-burger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 
-    <nav class="absolute top-0 left-0 w-full h-screen pt-20 -z-1">
+    <nav id="mobile-navigation" class="absolute top-0 left-0 w-full h-screen pt-20 -z-1">
         <div class="flex flex-col justify-start items-start bg-white gap-2 px-4 py-6 grow"> 
             <slot />
         </div>
@@ -38,12 +32,15 @@ const { nav } = Astro.locals
 
         connectedCallback() {
             
-            const dynamicBurger = this.querySelector('dynamic-burger');
+            const dynamicBurger = this.querySelector('.dynamic-burger');
             const dynamicNav = this.querySelector('nav');
 
             dynamicBurger.addEventListener("click", () => {
-                dynamicBurger.classList.toggle("close")
-                dynamicNav.classList.toggle("open")
+                const isOpen = dynamicBurger.classList.toggle("close")
+
+                dynamicBurger.setAttribute("aria-expanded", String(isOpen))
+                dynamicBurger.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu")
+                dynamicNav.classList.toggle("open", isOpen)
             })
         }
 

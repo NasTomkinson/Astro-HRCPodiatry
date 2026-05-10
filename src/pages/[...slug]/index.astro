@@ -34,12 +34,22 @@ const response = await useStrapi.collection('pages').find({
             populate: "*", 
           },
           'composites.card-display': {
-            populate: { 
-              'cards': {
-                populate: "*"
-              }, 
-            }
+          populate: { 
+            'cards': {
+              populate: "*"
+            }, 
+            'treatments': {
+              populate: {
+                thumbnail: {
+                  populate: "*"
+                }
+              }
+            },
+            'iconCards': {
+              populate: "*"
+            },  
           }
+        }
         },
       },
     seo: {

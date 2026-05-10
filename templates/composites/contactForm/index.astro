@@ -4,7 +4,7 @@ import ContactForm from "@/components/contactForm/index.astro"
 import Blocks from "@/components/blocks/index.astro"
 import Composite from "@/components/composite/index.astro"
 
-const { heading, subheading, copy} = Astro.props
+const { heading, subheading, copy, treatments } = Astro.props
 
 ---
 
@@ -21,8 +21,8 @@ const { heading, subheading, copy} = Astro.props
         </div>
     
 
-        <div class="border border-neutral-light p-4 rounded shadow-2xl">
-            <ContactForm />
+        <div class="grid-card p-4">
+            <ContactForm treatments={treatments} />
         </div>
     </div>
-</composite>
+</Composite>

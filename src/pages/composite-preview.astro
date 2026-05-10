@@ -1,0 +1,338 @@
+---
+import GenericLayout from "@/layouts/generic.astro"
+import Hero from "@/composites/hero/index.astro"
+import GenericContent from "@/composites/genericContent/index.astro"
+import CtaSection from "@/composites/ctaSection/index.astro"
+import Accordions from "@/composites/accordions/index.astro"
+import CardDisplay from "@/composites/cardDisplay/index.astro"
+import Testimonials from "@/composites/testimonials/index.astro"
+import ContactForm from "@/composites/contactForm/index.astro"
+
+const seo = {
+  metaTitle: "Composite Preview",
+  metaDescription: "A local preview page for every composite with mock data.",
+}
+
+const image = {
+  id: 1,
+  documentId: "preview-image",
+  name: "Preview treatment room",
+  alternativeText: "A bright treatment room used as preview imagery",
+  caption: null,
+  width: 1200,
+  height: 800,
+  formats: {
+    thumbnail: {
+      name: "thumbnail_test.jpg",
+      hash: "thumbnail_test",
+      ext: ".jpg",
+      mime: "image/jpeg",
+      path: null,
+      width: 245,
+      height: 164,
+      size: 10,
+      sizeInBytes: 10000,
+      url: "/test.jpg",
+    },
+    small: {
+      name: "small_test.jpg",
+      hash: "small_test",
+      ext: ".jpg",
+      mime: "image/jpeg",
+      path: null,
+      width: 500,
+      height: 333,
+      size: 40,
+      sizeInBytes: 40000,
+      url: "/test.jpg",
+    },
+    medium: {
+      name: "medium_test.jpg",
+      hash: "medium_test",
+      ext: ".jpg",
+      mime: "image/jpeg",
+      path: null,
+      width: 750,
+      height: 500,
+      size: 70,
+      sizeInBytes: 70000,
+      url: "/test.jpg",
+    },
+    large: {
+      name: "large_test.jpg",
+      hash: "large_test",
+      ext: ".jpg",
+      mime: "image/jpeg",
+      path: null,
+      width: 1000,
+      height: 667,
+      size: 110,
+      sizeInBytes: 110000,
+      url: "/test.jpg",
+    },
+  },
+  hash: "test",
+  ext: ".jpg",
+  mime: "image/jpeg",
+  size: 110,
+  url: "/test.jpg",
+  previewUrl: null,
+  provider: "local",
+  provider_metadata: null,
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
+  publishedAt: "2026-01-01T00:00:00.000Z",
+}
+
+const paragraph = (text) => ({
+  type: "paragraph",
+  children: [{ type: "text", text }],
+})
+
+const heading = (text, level = 3) => ({
+  type: "heading",
+  level,
+  children: [{ type: "text", text }],
+})
+
+const list = (items) => ({
+  type: "list",
+  format: "unordered",
+  children: items.map((item) => ({
+    type: "list-item",
+    children: [{ type: "text", text: item }],
+  })),
+})
+
+const ctas = [
+  { label: "Book now", href: "/book", variant: "primary", icon: "mdi:calendar-check" },
+  { label: "View treatments", href: "/treatments", variant: "secondary", icon: "mdi:arrow-right" },
+]
+
+const copy = [
+  paragraph("This mock content is long enough to show spacing, line-height, and wrapping across common composite layouts."),
+  paragraph("It uses the same block renderer as Strapi content, so typography and list handling can be checked here."),
+  list(["Initial assessment", "Treatment planning", "Aftercare guidance"]),
+]
+
+const accordion = [
+  {
+    name: "preview-faq",
+    heading: "What should I bring to an appointment?",
+    copy: [paragraph("Bring any relevant notes, footwear you use often, and details of recent symptoms or treatment.")],
+  },
+  {
+    name: "preview-faq",
+    heading: "How long does treatment usually take?",
+    copy: [paragraph("Most appointments fit comfortably into a standard session, with follow-up care recommended where helpful.")],
+  },
+  {
+    name: "preview-faq",
+    heading: "Can I book online?",
+    copy: [paragraph("Yes. The preview CTA links point to the booking route so the complete journey can be checked.")],
+  },
+  {
+    name: "preview-faq",
+    heading: "Do you provide aftercare advice?",
+    copy: [paragraph("Aftercare guidance is included so clients know what to do once they leave the clinic.")],
+  },
+]
+
+const genericCards = [
+  {
+    heading: "Routine podiatry",
+    subheading: "General care",
+    copy: "Comfort-focused care for common foot concerns.",
+    thumbnail: image,
+    ctas: [{ label: "Read more", href: "/treatments", variant: "inline" }],
+  },
+  {
+    heading: "Nail surgery",
+    subheading: "Specialist treatment",
+    copy: "A calm pathway for persistent ingrown toenails.",
+    thumbnail: image,
+    ctas: [{ label: "Read more", href: "/treatments", variant: "inline" }],
+  },
+  {
+    heading: "Biomechanics",
+    subheading: "Assessment",
+    copy: "Movement and pressure assessment for lasting support.",
+    thumbnail: image,
+    ctas: [{ label: "Read more", href: "/treatments", variant: "inline" }],
+  },
+  {
+    heading: "Verruca treatment",
+    subheading: "Targeted care",
+    copy: "Treatment options selected around comfort and progress.",
+    thumbnail: image,
+    ctas: [{ label: "Read more", href: "/treatments", variant: "inline" }],
+  },
+]
+
+const treatments = [
+  {
+    title: "Initial consultation",
+    slug: "initial-consultation",
+    price: "65",
+    duration: "01:00:00",
+    excerpt: "A full assessment with practical next steps.",
+    thumbnail: image,
+  },
+  {
+    title: "Routine appointment",
+    slug: "routine-appointment",
+    price: "45",
+    duration: "00:45:00",
+    excerpt: "Ongoing care for comfort and maintenance.",
+    thumbnail: image,
+  },
+  {
+    title: "Sports assessment",
+    slug: "sports-assessment",
+    price: "80",
+    duration: "01:15:00",
+    excerpt: "A focused look at movement, loading, and symptoms.",
+    thumbnail: image,
+  },
+]
+
+const iconCards = [
+  {
+    heading: "HCPC registered",
+    subheading: "Professional standards",
+    copy: "Care delivered by qualified clinicians.",
+    icon: "mdi:certificate-outline",
+  },
+  {
+    heading: "Clear advice",
+    subheading: "No guesswork",
+    copy: "Plain explanations before treatment starts.",
+    icon: "mdi:message-text-outline",
+  },
+  {
+    heading: "Local clinic",
+    subheading: "Easy to reach",
+    copy: "A calm setting for appointments.",
+    icon: "mdi:map-marker-outline",
+  },
+  {
+    heading: "Online booking",
+    subheading: "Simple scheduling",
+    copy: "Book the right appointment quickly.",
+    icon: "mdi:calendar-clock",
+  },
+]
+
+const reviews = [
+  {
+    title: "Really reassuring",
+    reviewerName: "Amelia P.",
+    reviewContent: "The appointment felt clear and calm from start to finish. I understood what was happening and what to do next.",
+    rating: 5,
+  },
+  {
+    title: "Excellent care",
+    reviewerName: "James R.",
+    reviewContent: "Professional, friendly, and thorough. The advice after the appointment was easy to follow.",
+    rating: 5,
+  },
+  {
+    title: "Very helpful",
+    reviewerName: "Priya S.",
+    reviewContent: "I was nervous before visiting, but the team made everything feel straightforward and manageable.",
+    rating: 4,
+  },
+  {
+    title: "Great service",
+    reviewerName: "Morgan T.",
+    reviewContent: "Booking was simple and the treatment made a noticeable difference.",
+    rating: 5,
+  },
+]
+
+const formTreatments = [
+  { title: "Initial consultation", documentId: "initial-consultation" },
+  { title: "Routine appointment", documentId: "routine-appointment" },
+  { title: "Sports assessment", documentId: "sports-assessment" },
+]
+---
+
+<GenericLayout seo={seo}>
+  <Hero
+    heading="Composite Preview"
+    copy="A local mock page showing each composite with representative data."
+    ctas={ctas}
+    media={image}
+  />
+
+  <GenericContent
+    heading="Generic content with image"
+    subheading="Left-aligned overlay content with media"
+    copy={[heading("Preview content block"), ...copy]}
+    ctas={ctas}
+    media={image}
+  />
+
+  <GenericContent
+    heading="Generic content without image"
+    subheading="Centered content when no media is present"
+    copy={[heading("Preview content block"), ...copy]}
+    ctas={ctas}
+  />
+
+  <CtaSection
+    heading="CTA section media right"
+    subheading="Default layout"
+    copy={copy}
+    ctas={ctas}
+    media={image}
+  />
+
+  <CtaSection
+    heading="CTA section media left"
+    subheading="Reversed layout"
+    copy={copy}
+    ctas={ctas}
+    media={image}
+    reverseOrder
+  />
+
+  <CardDisplay
+    heading="Card display carousel"
+    subheading="Generic cards with imagery"
+    cards={genericCards}
+    enableCarousel
+  />
+
+  <CardDisplay
+    heading="Treatment card grid"
+    subheading="Treatment cards in the grid layout"
+    treatments={treatments}
+    enableCarousel={false}
+  />
+
+  <CardDisplay
+    heading="Icon card grid"
+    subheading="Icon cards in the grid layout"
+    iconCards={iconCards}
+    enableCarousel={false}
+  />
+
+  <Accordions
+    heading="Accordions"
+    accordion={accordion}
+  />
+
+  <Testimonials
+    heading="Testimonials"
+    subheading="Average rating from preview reviews"
+    reviews={reviews}
+  />
+
+  <ContactForm
+    heading="Contact form"
+    subheading="Preview form with mocked treatment options"
+    copy={[paragraph("This preview uses local treatment options so it does not need to query Strapi for the select field.")]}
+    treatments={formTreatments}
+  />
+</GenericLayout>

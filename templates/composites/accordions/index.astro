@@ -9,7 +9,7 @@ const { heading, accordion } = Astro.props
     <div class="container"> 
         <h2> { heading } </h2>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 auto-rows-auto gap-6 lg:gap-4 mt-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 auto-rows-auto gap-6 lg:gap-12 mt-12">
             { accordion.map(acc => <Accordion {...acc} />)}
         </div>
     </div>

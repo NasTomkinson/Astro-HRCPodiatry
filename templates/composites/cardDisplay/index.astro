@@ -1,61 +1,102 @@
 ---
 import Composite from "@/components/composite/index.astro"
 import Generic from "@/components/cards/generic.astro" 
+import IconCard from "@/components/cards/icon.astro"
+import TreatmentDisplay from "@/components/cards/treatmentDisplay.astro"
 import { Swiper, SwiperWrapper, SwiperSlide, SwiperPagination } from "astro-swiper";
 
-const { heading, subheading, cards} = Astro.props
+const { heading, subheading, cards, treatments, iconCards, enableCarousel } = Astro.props
+
+const displayCards = [
+    ...(cards || []).map((card) => ({ type: "card", data: card })),
+    ...(treatments || []).map((card) => ({ type: "treatment", data: card })),
+    ...(iconCards || []).map((card) => ({ type: "icon", data: card })),
+]
+
+const isIconCardGrid = displayCards.every(({ type }) => type === "icon")
 
 ---
 
-<Composite heading={heading} subheading={subheading}>
-    <Swiper   
-        options={{
-        autoplay: {
-            delay: 5000
-        },
-        speed: 700,  
-        loop: true,
-        spaceBetween: 16,
-        pagination: {
-            el: ".swiper-pagination", 
-            clickable: true,
-            dynamicBullets: true, 
-        },
-        breakpoints: {
-            0: {
-                slidesPerView: 1
-            },
-            768: {
-                slidesPerView: 2
-            },
-            1024: {
-                slidesPerView: 3
-            },
-            1440: {
-                slidesPerView: 4
-            }
-        }
-    }}> 
-        <SwiperWrapper class="flex grow "> 
-        { cards.map(card => (
-            <SwiperSlide class="h-auto!"> 
-                <Generic {...card} />
-            </SwiperSlide>
-        ))} 
-        </SwiperWrapper>
+<Composite heading={heading} subheading={subheading} headerClass={!enableCarousel && "text-center"}>
+    {displayCards.length > 0 && (
+        enableCarousel ? (
+            <Swiper   
+                options={{
+                autoplay: {
+                    delay: 5000
+                },
+                speed: 700,  
+                loop: true,
+                spaceBetween: 16,
+                pagination: {
+                    el: ".swiper-pagination", 
+                    clickable: true,
+                    dynamicBullets: true, 
+                },
+                breakpoints: {
+                    0: {
+                        slidesPerView: 2
+                    },
+                    768: {
+                        slidesPerView: 2
+                    },
+                    1024: {
+                        slidesPerView: 3
+                    },
+                    1440: {
+                        slidesPerView: 4
+                    }
+                }
+            }}> 
+                <SwiperWrapper class="card-display-items flex grow "> 
+                { displayCards.map(({ type, data }) => (
+                    <SwiperSlide class="h-auto!"> 
+                        {type === "card" && <Generic {...data} />}
+                        {type === "treatment" && <TreatmentDisplay {...data} />}
+                        {type === "icon" && <IconCard {...data} />}
+                    </SwiperSlide>
+                ))} 
+                </SwiperWrapper>
 
-        <SwiperPagination />
-    </Swiper>   
+                <SwiperPagination />
+            </Swiper>   
+        ) : (
+            <div class:list={[
+                "card-display-items grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
+                isIconCardGrid ? "overflow-hidden rounded   bg-white" : "gap-4"
+            ]}>
+                { displayCards.map(({ type, data }) => (
+                    <div class:list={[
+                        "flex min-w-0",
+                        isIconCardGrid && "  p-5 "
+                    ]}> 
+                        {type === "card" && <Generic {...data} />}
+                        {type === "treatment" && <TreatmentDisplay {...data} />}
+                        {type === "icon" && <IconCard {...data} />}
+                    </div>
+                ))} 
+            </div>
+        )
+    )}
 </Composite>
  
 <script>
     import { inView, animate, stagger  } from "motion"
 
-    inView(document.querySelector(".swiper-wrapper"), (target) => { 
-        animate(
-            target.querySelectorAll(".swiper-slide"),
-            { opacity: [0, 1]},
-            { duration: 1, delay: stagger(0.05),  easing: "ease-out"}
-        );
+    const shouldReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    document.querySelectorAll(".card-display-items").forEach((cardDisplay) => {
+        if (shouldReduceMotion) return
+
+        inView(cardDisplay, (target) => { 
+            if (target.dataset.animated) return
+
+            target.dataset.animated = "true"
+            animate(
+                target.children,
+                { opacity: [0, 1]},
+                { duration: 1, delay: stagger(0.05),  easing: "ease-out"}
+            );
+        }, { once: true });
     });
 </script>

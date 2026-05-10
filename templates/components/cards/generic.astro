@@ -11,32 +11,17 @@ const CardElement = cardCta?.href ? "a" : "div";
 
 <CardElement
     href={cardCta?.href} 
-    class="group relative flex aspect-[4/5] grow overflow-hidden rounded border border-neutral-light bg-neutral-light text-current shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+    class="grid-card group flex h-full grow flex-col overflow-hidden text-current outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white"
 >
     {thumbnail && (
-        <div class="absolute inset-0 motion-safe:transition-transform motion-safe:duration-[3000ms] motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105">
-            <Media media={thumbnail} />
+        <div class="relative aspect-[4/3] overflow-hidden bg-neutral-light">
+            <Media media={thumbnail} config={{ loading: "lazy", decoding: "async" }} />
         </div>
     )}
 
-    {thumbnail && <div class="absolute inset-0 bg-primary-text/45 transition-colors duration-500 group-hover:bg-primary-text/60 group-focus-visible:bg-primary-text/60" />}
-
-    <div class:list={[
-        "absolute inset-x-0 bottom-0 z-10 p-4",
-        thumbnail ? "text-white" : "bg-white text-primary-text"
-    ]}>
-        <div class:list={[
-            "relative transition-transform duration-700 ease-out",
-            copy && "group-hover:-translate-y-24 group-focus-visible:-translate-y-24"
-        ]}>
-            {subheading && <span class="text-sm tracking-wide opacity-85">{subheading}</span>}
-            <h3 class="text-lg">{heading}</h3>
-
-            {copy && (
-                <p class="absolute top-full mt-3 max-h-20 overflow-hidden text-sm leading-relaxed">
-                    {copy}
-                </p>
-            )}
-        </div>
+    <div class="flex flex-col gap-1 p-4 text-primary-text">
+        {subheading && <span class="text-sm text-neutral">{subheading}</span>}
+        {heading && <h3 class="text-lg">{heading}</h3>}
+        {copy && <p class="text-sm leading-relaxed">{copy}</p>}
     </div>
 </CardElement>

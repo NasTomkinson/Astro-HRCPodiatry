@@ -4,40 +4,62 @@ import GenericLayout from "@/layouts/generic.astro"
 import useStrapi from "@/utils/strapi"
 import Hero from "@/composites/hero/index.astro"
 import TreatmentCard from "@/components/cards/treatment.astro"
+import Anchor from "@/components/anchor/index.astro"
 import Logo from "@/components/logo/index.astro"
 import OpeningHours from "@/components/openingHours/index.astro"
+import { Icon } from "astro-icon/components"
  
-const response = await useStrapi.collection('treatments').find({
-    pagination: {
-      pageSize: 12,
-    },
-    populate: {
-        thumbnail: {
-            populate: '*'
-        }
-    },
-    sort: "order:asc"
-})
+const [treatmentsResponse, reviewsResponse] = await Promise.all([
+    useStrapi.collection('treatments').find({
+        pagination: {
+          pageSize: 12,
+        },
+        populate: {
+            thumbnail: {
+                populate: '*'
+            }
+        },
+        sort: "order:asc"
+    }),
+    useStrapi.collection("reviews").find({
+        pagination: {
+            pageSize: 100,
+        },
+    })
+])
 
-const data = response.data
+const data = treatmentsResponse.data
+const reviews = reviewsResponse.data
+const reviewTotal = reviews.reduce((total, review) => total + review.rating, 0)
+const reviewAverage = reviews.length ? reviewTotal / reviews.length : 0
+const formattedAverage = reviewAverage.toFixed(1) 
  
 ---
 
 <GenericLayout>
-    <Hero heading="Our Treatments" class="min-h-[200px] md:min-h-[350px] " />
+    <Hero heading="Our Treatments" class="md:min-h-[300px]!"  />
     <div class="container grid md:grid-cols-[auto_300px] gap-4 my-12 max-w-7xl">
 
-        <div class="treatments flex flex-col gap-4">
+        <div class="treatments row-start-2 flex flex-col gap-4 md:row-start-1">
             {
                 data.map(treatment => (
                     <TreatmentCard {...treatment} />
                 ))
             }             
         </div>
-        <aside class="row-start-2 md:col-start-2 md:row-start-1">
-            <div class="flex flex-col justify-center items-center bg-white shadow-xl sticky top-0 left-0 gap-4 border border-neutral-light rounded p-4">
+        <aside class="row-start-1 md:col-start-2 md:row-start-1">
+            <div class="grid-card sticky top-24 left-0 flex flex-col justify-center items-center gap-4 p-4">
                 <Logo />
-                <p> 5.0★ <a href="#" class="text-primary-text! text-sm"> Reviews </a></p>
+                {reviews.length > 0 && (
+                    <div class="flex justify-center items-center gap-2 w-full">
+                        <div class="flex items-center">
+                            <span>{formattedAverage}</span>
+                            <Icon name="ic:round-star-rate" class="w-5 h-5 -mt-1 text-primary" />                            
+                        </div>
+
+                        <Anchor href="/reviews" class="text-primary-text! text-sm" variant="inline" label="Reviews" />
+                    </div>
+                )}
                 <OpeningHours />
             </div>
         </aside>

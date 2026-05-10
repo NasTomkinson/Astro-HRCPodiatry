@@ -1,0 +1,132 @@
+---
+export const prerender = false
+
+import GenericLayout from "@/layouts/generic.astro"
+import Hero from "@/composites/hero/index.astro"
+import Stars from "@/components/stars/index.astro"
+import { Icon } from "astro-icon/components"
+import useStrapi from "@/utils/strapi"
+
+const response = await useStrapi.collection("reviews").find({
+    pagination: {
+        pageSize: 100,
+    },
+    sort: "publishedAt:desc",
+})
+
+const reviews = response.data
+const reviewTotal = reviews.length
+const reviewRatingTotal = reviews.reduce((total, review) => total + Number(review.rating), 0)
+const reviewAverage = reviewTotal ? reviewRatingTotal / reviewTotal : 0
+const formattedAverage = reviewAverage.toFixed(1)
+const reviewRatingBreakdown = [5, 4, 3, 2, 1].map((starRating) => {
+    const count = reviews.filter(({ rating }) => Number(rating) === starRating).length
+    const percentage = reviewTotal ? Math.round((count / reviewTotal) * 100) : 0
+
+    return {
+        count,
+        percentage,
+        starRating,
+    }
+})
+
+const formatReviewDate = (date?: string) => {
+    if (!date) return null
+
+    return new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+    }).format(new Date(date))
+}
+---
+
+<GenericLayout
+    seo={{
+        metaTitle: "Our reviews",
+        metaDescription: "Read reviews from HRC Podiatry patients.",
+    }}
+>
+    <Hero heading="Our reviews" class="md:min-h-[300px]!" />
+
+    <section class="py-8 md:py-12 lg:py-16">
+        <div class="container max-w-7xl">
+            {reviews.length > 0 ? (
+                <div class="grid gap-8 lg:grid-cols-[320px_1fr]">
+                    <aside class="lg:sticky lg:top-24 lg:self-start" aria-label="Review rating summary">
+                        <div class="mb-5 flex flex-col gap-1">
+                            <div>
+                                <h2 class="flex items-center gap-1 text-xl font-semibold md:text-2xl">
+                                    Rated {formattedAverage}
+                                    <Icon name="ic:round-star-rate" class="h-6 w-6 text-primary" />
+                                </h2>
+                                <p class="text-sm text-neutral">
+                                    Based on {reviewTotal} {reviewTotal === 1 ? "review" : "reviews"}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3">
+                            {reviewRatingBreakdown.map(({ starRating, count, percentage }) => (
+                                <div class="grid grid-cols-[2rem_1fr_5.25rem] items-center gap-2 text-sm">
+                                    <div class="flex items-center" aria-label={`${starRating} ${starRating === 1 ? "star" : "stars"}`}>
+                                        <span class="w-3 font-semibold">{starRating}</span>
+                                        <Icon name="ic:round-star-rate" class="h-5 w-5 text-primary" aria-hidden="true" />
+                                    </div>
+
+                                    <div class="h-3 overflow-hidden rounded bg-neutral-light" aria-hidden="true">
+                                        <div
+                                            class="h-full rounded bg-primary"
+                                            style={`width: ${percentage}%`}
+                                        />
+                                    </div>
+
+                                    <div class="flex justify-end gap-1 text-neutral-dark">
+                                        <span class="font-semibold">{count}</span>
+                                        <span class="text-neutral">({percentage}%)</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </aside>
+
+                    <div class="flex flex-col divide-y divide-neutral-light border-y border-neutral-light">
+                        {reviews.map(({ title, reviewerName, reviewContent, rating, publishedAt }) => (
+                            <article class="flex flex-col gap-3 py-6 md:py-8">
+                                <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                                    <div class="flex flex-col gap-1">
+                                        {title && <h2 class="text-xl md:text-2xl">{title}</h2>}
+                                        {(reviewerName || publishedAt) && (
+                                            <span class="text-sm text-neutral">
+                                                {reviewerName}
+                                                {reviewerName && publishedAt && " - "}
+                                                {formatReviewDate(publishedAt)}
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <div class="flex items-center gap-1">
+                                        <Stars rating={rating} />
+                                        <div class="flex items-baseline text-neutral-dark">
+                                            <span class="font-semibold text-2xl">{rating}</span>
+                                            <span class="font-semibold text-xs">/5</span>                                        
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                {reviewContent && (
+                                    <p class="max-w-3xl leading-relaxed text-sm">
+                                        {reviewContent}
+                                    </p>
+                                )}
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            ) : (
+                <p>No reviews are available yet.</p>
+            )}
+        </div>
+    </section>
+</GenericLayout>

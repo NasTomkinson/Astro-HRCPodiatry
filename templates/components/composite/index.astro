@@ -1,13 +1,13 @@
 ---
 
-const { heading, subheading, inline,  class: className} = Astro.props
+const { heading, subheading, inline, headerClass, class: className} = Astro.props
 
 ---
 
 
 <section class="relative py-4 md:py-6 lg:py-10 flex">
     <div class:list={["container", className,  inline ? 'xl:grid xl:grid-cols-2' : '']}>
-        <div class="mb-6"> 
+        <div class:list={["mb-6", headerClass]}> 
             { heading && <h2> { heading } </h2>}
             { subheading && <span class="subheading"> { subheading } </span>}
             <slot name="composite-header" />

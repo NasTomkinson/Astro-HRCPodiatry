@@ -10,29 +10,42 @@ const isVideo = media?.mime?.includes("video")
 let thumbnail, medium, large, small;
 
 if(!isVideo) {
-   thumbnail = media?.formats.thumbnail
-   small = media?.formats.small
-   medium = media?.formats.medium
-   large = media?.formats.large
+   thumbnail = media?.formats?.thumbnail
+   small = media?.formats?.small
+   medium = media?.formats?.medium
+   large = media?.formats?.large
+}
+
+const getMediaUrl = (url?: string) => {
+   if (!url) return ""
+   if (/^(https?:)?\/\//.test(url) || url.startsWith("data:") || url.startsWith("blob:")) return url
+   if (url.startsWith("/uploads/")) return `${STRAPI_URL}${url}`
+
+   return url
 }
 
 ---
 
 {!isVideo && (
    <picture class:list={['relative w-full h-full *:w-full *:h-full *:object-cover', config?.class]} >
-      <source media="(min-width: 1240px)" srcset={`${media?.url}`} />
+      <source media="(min-width: 1240px)" srcset={getMediaUrl(media?.url)} />
       {large && (
-         <source media="(min-width: 1024px)" srcset={`${large?.url}`} />
+         <source media="(min-width: 1024px)" srcset={getMediaUrl(large?.url)} />
       )}
       {medium && (
-         <source media="(min-width: 768px)" srcset={`${medium?.url}`} />
+         <source media="(min-width: 768px)" srcset={getMediaUrl(medium?.url)} />
       )}
-      <img src={`${STRAPI_URL}${small ? small?.url : media?.url}`} alt={media?.alternativeText}/>
+      <img
+         src={getMediaUrl(small ? small?.url : media?.url)}
+         alt={media?.alternativeText ?? ""}
+         loading={config?.loading}
+         decoding={config?.decoding}
+      />
    </picture>
 )}
 
 {isVideo && (
-   <video class="relative w-full h-full object-cover" autoplay={config?.autoplay} muted={config?.muted} controls={config?.controls} loop={config?.controls}> 
-      <source src={`${media.url}`} type={media.mime} />
+   <video class="relative w-full h-full object-cover" autoplay={config?.autoplay} muted={config?.muted} controls={config?.controls} loop={config?.loop}> 
+      <source src={getMediaUrl(media?.url)} type={media?.mime} />
    </video>
 )}
