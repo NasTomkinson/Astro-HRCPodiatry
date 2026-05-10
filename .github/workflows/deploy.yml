@@ -10,8 +10,9 @@ env:
   IMAGE_NAME: hrc-astro
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
       - uses: actions/checkout@v4
@@ -24,27 +25,10 @@ jobs:
             --build-arg STRAPI_MEDIA_URL=${{ secrets.STRAPI_MEDIA_URL }} \
             -t ${{ env.IMAGE_NAME }} .
 
-      - name: Save artifact
+      - name: Save Docker image archive
         run: docker save ${{ env.IMAGE_NAME }} | gzip > ${{ env.IMAGE_NAME }}.tar.gz
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.IMAGE_NAME }}
-          path: ${{ env.IMAGE_NAME }}.tar.gz
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build
-    environment: production
-
-    steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ env.IMAGE_NAME }}
-
-      - name: Copy artifact to VPS
+      - name: Copy Docker image to VPS
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.VPS_HOST }}

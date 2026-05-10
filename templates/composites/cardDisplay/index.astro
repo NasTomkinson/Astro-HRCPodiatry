@@ -14,6 +14,10 @@ const displayCards = [
 ]
 
 const isIconCardGrid = displayCards.every(({ type }) => type === "icon")
+const isCompactIconCardGrid = isIconCardGrid && displayCards.length < 4
+const compactIconGridStyle = isCompactIconCardGrid
+    ? `--icon-card-base-columns: ${Math.min(displayCards.length, 2)}; --icon-card-md-columns: ${Math.min(displayCards.length, 3)}; --icon-card-lg-columns: ${displayCards.length};`
+    : undefined
 
 ---
 
@@ -63,8 +67,9 @@ const isIconCardGrid = displayCards.every(({ type }) => type === "icon")
         ) : (
             <div class:list={[
                 "card-display-items grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
-                isIconCardGrid ? "overflow-hidden rounded   bg-white" : "gap-4"
-            ]}>
+                isIconCardGrid ? "overflow-hidden rounded   bg-white" : "gap-4",
+                isCompactIconCardGrid && "icon-card-grid--compact"
+            ]} style={compactIconGridStyle} data-card-count={isCompactIconCardGrid ? displayCards.length : undefined}>
                 { displayCards.map(({ type, data }) => (
                     <div class:list={[
                         "flex min-w-0",
@@ -100,3 +105,33 @@ const isIconCardGrid = displayCards.every(({ type }) => type === "icon")
         }, { once: true });
     });
 </script>
+
+<style>
+    .icon-card-grid--compact {
+        grid-template-columns: repeat(var(--icon-card-base-columns), minmax(0, 50%));
+        justify-content: center;
+    }
+
+    .icon-card-grid--compact[data-card-count="3"] > :last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 50%;
+    }
+
+    @media (min-width: 768px) {
+        .icon-card-grid--compact {
+            grid-template-columns: repeat(var(--icon-card-md-columns), minmax(0, calc(100% / 3)));
+        }
+
+        .icon-card-grid--compact[data-card-count="3"] > :last-child {
+            grid-column: auto;
+            width: 100%;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .icon-card-grid--compact {
+            grid-template-columns: repeat(var(--icon-card-lg-columns), minmax(0, 25%));
+        }
+    }
+</style>

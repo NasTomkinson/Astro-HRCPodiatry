@@ -40,6 +40,7 @@ const getMediaUrl = (url?: string) => {
          alt={media?.alternativeText ?? ""}
          loading={config?.loading}
          decoding={config?.decoding}
+         fetchpriority={config?.fetchpriority}
       />
    </picture>
 )}

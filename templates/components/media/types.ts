@@ -10,5 +10,6 @@ export interface Props {
         controls?: boolean
         loading?: "eager" | "lazy"
         decoding?: "sync" | "async" | "auto"
+        fetchpriority?: "high" | "low" | "auto"
     }
 }

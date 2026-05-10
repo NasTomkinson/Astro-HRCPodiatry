@@ -27,7 +27,7 @@ const { heading, copy, ctas, media, class: className } = Astro.props
 
     {media && (
         <div class="absolute top-0 left-0 w-full h-full -z-10"> 
-            <Media media={media} config={{autoplay: true, muted: true, controls: false, loop: true}}/>
+            <Media media={media} config={{autoplay: true, muted: true, controls: false, loop: true, fetchpriority: "high"}}/>
         </div>
     )}
 </section>
